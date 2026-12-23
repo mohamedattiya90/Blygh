@@ -41,6 +41,14 @@ button{font-family:inherit;cursor:pointer;border:none}input{font-family:inherit}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
 .feat{background:var(--soft2);border:1px solid #f7e3b5;border-radius:16px;padding:12px;text-align:center;font-weight:800;font-size:14.5px}
 .feat span{display:block;font-size:26px}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.social a{flex:1;min-width:210px;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 16px;border-radius:16px;font-weight:900;font-size:16px;text-decoration:none;color:#fff;min-height:54px}
+.social .yt{background:linear-gradient(135deg,#e62117,#b31217);box-shadow:0 8px 20px rgba(230,33,23,.3)}
+.social .fb{background:linear-gradient(135deg,#1877f2,#0d4fa8);box-shadow:0 8px 20px rgba(24,119,242,.3)}
+.social small{display:block;font-size:12.5px;font-weight:700;opacity:.92}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.btn.mail{background:linear-gradient(135deg,var(--sky),#1877f2);box-shadow:0 8px 20px rgba(42,168,224,.35)}
+.sendhint{text-align:center;color:var(--teal-d);font-weight:800;font-size:14.5px;margin-top:10px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .stat{flex:1;min-width:96px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:21px;font-weight:900;line-height:1.35}.stat small{color:var(--muted);font-weight:800;font-size:12.5px}
@@ -139,7 +147,7 @@ table.irab-t td.ex{font-family:'Amiri',serif;font-size:19px;font-weight:700;colo
   .path::before{inset-inline-start:27px;transform:none}
   .station .sic{inset-inline-start:-76px!important;inset-inline-end:auto!important}
 }
-@media print{.actions,.topbar,.hero .letters,footer{display:none}}
+@media print{.actions,.topbar,.hero .letters,.social,footer{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -159,6 +167,7 @@ table.irab-t td.ex{font-family:'Amiri',serif;font-size:19px;font-weight:700;colo
     <h2>أهلًا بك في رحلة بليغ 👋</h2>
     <p class="sub">اكتب اسمك واختر صفّك، وامشِ في المحطات: اقرأ ملخّص القاعدة، أجب، وافهم سبب كل إجابة.</p>
     <input id="studentName" class="namein" type="text" placeholder="اسم الطالب ثلاثيًا…" autocomplete="name" maxlength="40">
+    <p class="sendhint">عشان أستاذك يعرف إنك اشتغلت، دوس زر إرسال التقرير في أي وقت</p>
     <div class="grades">
       <button type="button" class="grade" data-grade="8"><span class="gicon">🌱</span><b>الثاني المتوسط</b><small>٣ وحدات · ١٢ محطة · ٦٠ سؤالًا</small></button>
       <button type="button" class="grade" data-grade="9"><span class="gicon">🏆</span><b>الثالث المتوسط</b><small>٣ وحدات · ١٢ محطة · ٦٠ سؤالًا</small></button>
@@ -175,6 +184,10 @@ table.irab-t td.ex{font-family:'Amiri',serif;font-size:19px;font-weight:700;colo
       <div class="feat"><span>👑</span>تحدّي البطل لكل وحدة</div>
       <div class="feat"><span>🎓</span>شهادة وسام بليغ</div>
     </div>
+    <div class="social">
+      <a class="yt" href="https://www.youtube.com/@mohamedattiya90.arabibizakaa" target="_blank" rel="noopener"><span>▶️ عربي بذكاء على يوتيوب<small>اشترك الآن في القناة</small></span></a>
+      <a class="fb" href="https://www.facebook.com/share/1ALPLHm5Me/" target="_blank" rel="noopener"><span>👍 عربي بذكاء على فيسبوك<small>تابع الصفحة</small></span></a>
+    </div>
   </section>
 
   <section id="screen-map" class="hidden">
@@ -186,12 +199,17 @@ table.irab-t td.ex{font-family:'Amiri',serif;font-size:19px;font-weight:700;colo
       <div class="stat"><b id="stPct">0٪</b><small>📈 إنجاز الرحلة</small></div>
     </div>
     <div class="progressbar"><i id="progFill"></i></div>
+    <div class="actions"><a id="sendWa" class="btn wa" href="https://wa.me/?text=" target="_blank" rel="noopener" style="font-size:17px">📩 أرسل اسمي وتقريري للأستاذ</a><a id="sendMail" class="btn mail" href="mailto:mohamedattiya90@gmail.com" style="font-size:17px">✉️ أرسل تقريري بالإيميل</a></div>
     <div id="units"></div>
     <div class="actions">
       <button class="btn ghost" data-irab>📋 جدول علامات الإعراب</button>
       <button id="mistakesBtn" class="btn ghost">🔁 مراجعة أخطائي (<span id="mistakeCount">0</span>)</button>
       <button id="reportBtn" class="btn">📋 نسخ تقريري لمعلّمي</button>
       <button id="certBtn" class="btn gold" disabled>🎓 شهادة وسام بليغ</button>
+    </div>
+    <div class="social">
+      <a class="yt" href="https://www.youtube.com/@mohamedattiya90.arabibizakaa" target="_blank" rel="noopener"><span>▶️ عربي بذكاء على يوتيوب<small>اشترك الآن في القناة</small></span></a>
+      <a class="fb" href="https://www.facebook.com/share/1ALPLHm5Me/" target="_blank" rel="noopener"><span>👍 عربي بذكاء على فيسبوك<small>تابع الصفحة</small></span></a>
     </div>
     <div class="actions"><button id="changeGradeBtn" class="btn ghost">🔄 تغيير الصف / طالب جديد</button></div>
   </section>
@@ -215,7 +233,12 @@ table.irab-t td.ex{font-family:'Amiri',serif;font-size:19px;font-weight:700;colo
     <div class="cert" id="certBox"></div>
     <div class="actions">
       <button id="certReport" class="btn">📋 نسخ التقرير لمعلّمي</button>
-      <a id="certWa" class="btn gold" href="#" target="_blank" rel="noopener">💬 إرساله واتساب</a>
+      <a id="certWa" class="btn wa" href="#" target="_blank" rel="noopener">📩 أرسل اسمي وتقريري للأستاذ</a>
+      <a id="certMail" class="btn mail" href="mailto:mohamedattiya90@gmail.com">✉️ أرسل تقريري بالإيميل</a>
+    </div>
+    <div class="social">
+      <a class="yt" href="https://www.youtube.com/@mohamedattiya90.arabibizakaa" target="_blank" rel="noopener"><span>▶️ عربي بذكاء على يوتيوب<small>اشترك الآن في القناة</small></span></a>
+      <a class="fb" href="https://www.facebook.com/share/1ALPLHm5Me/" target="_blank" rel="noopener"><span>👍 عربي بذكاء على فيسبوك<small>تابع الصفحة</small></span></a>
     </div>
   </section>
 
@@ -437,6 +460,13 @@ DATA[9]={label:"الثالث المتوسط",units:[
 var $=function(id){return document.getElementById(id)};
 var S={name:"",grade:0,xp:0,streak:0,bestStreak:0,results:{},boss:{},mistakes:[],answered:0,correct:0,started:false};
 var quiz=null,timerInt=null,irabFrom="screen-setup";
+/* تسجيل أوتوماتيك في جدول الأستاذ — إرسال صامت لا يعطّل الطالب أبدًا */
+var LOG_URL="https://script.google.com/macros/s/AKfycbybhmQ7lJwDUs1bAjEjXn13zstgMyfr_bKnM4ung_3qroFmf6jFw_bPAILQUEqiC6zd/exec";
+function logProgress(stations,stars,xp){
+  try{
+    fetch(LOG_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:S.name,grade:DATA[S.grade]?DATA[S.grade].label:S.grade,stations:stations,stars:stars,xp:xp})}).catch(function(){});
+  }catch(e){}
+}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function show(id){["screen-setup","screen-map","screen-quiz","screen-result","screen-mistakes","screen-cert","screen-irab"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});window.scrollTo({top:0,behavior:"smooth"})}
@@ -450,7 +480,7 @@ $("startBtn").addEventListener("click",function(){
   var n=$("studentName").value.trim();
   if(!n){toast("✍️ اكتب اسمك أولًا يا بطل");$("studentName").focus();return}
   if(!S.grade){toast("🎯 اختر صفّك: الثاني أم الثالث المتوسط؟");return}
-  S.name=n;S.started=true;renderMap();show("screen-map");toast("أهلًا "+n.split(" ")[0]+"! رحلتك تبدأ الآن 🚀");
+  S.name=n;S.started=true;logProgress(0,0,0);renderMap();show("screen-map");toast("أهلًا "+n.split(" ")[0]+"! رحلتك تبدأ الآن 🚀");
 });
 $("changeGradeBtn").addEventListener("click",function(){show("screen-setup")});
 document.querySelectorAll("[data-irab]").forEach(function(b){b.addEventListener("click",function(){irabFrom=S.started?"screen-map":"screen-setup";show("screen-irab")})});
@@ -468,6 +498,8 @@ function renderMap(){
   var pct=Math.round(doneCount()/12*100);$("stPct").textContent=pct+"٪";$("progFill").style.width=pct+"%";
   $("mistakeCount").textContent=S.mistakes.length;
   $("certBtn").disabled=doneCount()<12;
+  $("sendWa").href="https://wa.me/?text="+encodeURIComponent(reportText());
+  $("sendMail").href=mailHref();
   var g=DATA[S.grade],html="";
   g.units.forEach(function(u,ui){
     var unitDone=u.stations.every(function(_,si){return S.results[ui+"-"+si]});
@@ -566,6 +598,7 @@ function finishQuiz(){
   if(quiz.kind==="station"){
     var key=quiz.ui+"-"+quiz.si,prev=S.results[key];
     if(!prev||score>prev.score)S.results[key]={score:score,stars:stars};
+    logProgress(doneCount(),totalStars(),S.xp);
     var u=DATA[S.grade].units[quiz.ui];
     if(u.stations.every(function(_,si){return S.results[quiz.ui+"-"+si]}))extra="<p>🏅 حصلت على <b>ختم "+u.title+"</b> وفُتح لك تحدّي البطل!</p>";
   }else if(quiz.kind==="boss"){
@@ -580,7 +613,8 @@ function finishQuiz(){
   $("resultBox").innerHTML='<div class="big">'+face+'</div><h2>'+msg+'</h2>'
     +'<div class="stars">'+starsHTML(stars,true)+'</div>'
     +'<p style="font-size:19px;font-weight:800">نتيجتك: '+score+' من '+total+' ('+pct+'٪) · مجموع نقاطك: '+S.xp+' ⭐</p>'+extra
-    +'<div class="actions"><button class="btn gold" id="resMap">🗺️ العودة للخريطة</button>'
+    +'<p class="sendhint" style="font-size:16.5px;margin-top:16px">دوس زر الإرسال عشان أستاذك يسجّل اسمك</p>'
+    +'<div class="actions"><a class="btn wa" href="https://wa.me/?text='+encodeURIComponent(reportText())+'" target="_blank" rel="noopener">📩 أرسل اسمي وتقريري للأستاذ</a><a class="btn mail" href="'+mailHref()+'">✉️ أرسل تقريري بالإيميل</a><button class="btn gold" id="resMap">🗺️ العودة للخريطة</button>'
     +(quiz.kind==="station"?'<button class="btn ghost" id="resAgain">🔁 إعادة المحطة</button>':"")
     +(S.mistakes.length?'<button class="btn ghost" id="resMistakes">🔁 مراجعة أخطائي ('+S.mistakes.length+')</button>':"")
     +(doneCount()===12?'<button class="btn" id="resCert">🎓 شهادة وسام بليغ</button>':"")
@@ -609,7 +643,7 @@ function openMistakes(){
 }
 $("mistakesBtn").addEventListener("click",openMistakes);
 function reportText(){
-  var g=DATA[S.grade],lines=["🏆 تقرير رحلة بليغ — لغتي الخالدة","الطالب: "+S.name,"الصف: "+g.label+" · الفصل الدراسي الأول",""];
+  var g=DATA[S.grade],lines=["🏆 تقرير رحلة بليغ — لغتي الخالدة","الطالب: "+S.name,"الصف: "+g.label+" · الفصل الدراسي الأول","التاريخ: "+new Date().toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),""];
   g.units.forEach(function(u,ui){
     var unitDone=u.stations.every(function(_,si){return S.results[ui+"-"+si]});
     lines.push((unitDone?"🏅 ":"▫️ ")+u.title+(S.boss[ui]?" · تحدّي البطل: "+S.boss[ui]+"/٨":""));
@@ -624,6 +658,9 @@ function reportText(){
   if(S.mistakes.length)lines.push("أسئلة تحتاج مراجعة: "+S.mistakes.length);
   lines.push("إعداد: أ. محمد عطية");
   return lines.join("\n");
+}
+function mailHref(){
+  return "mailto:mohamedattiya90@gmail.com?subject="+encodeURIComponent("تقرير رحلة بليغ — "+S.name)+"&body="+encodeURIComponent(reportText());
 }
 function copyReport(){
   var txt=reportText();
@@ -642,11 +679,10 @@ function openCert(){
     +'<p style="font-size:19px;font-weight:900;margin-top:12px">⭐ '+totalStars()+'/٣٦ نجمة · '+S.xp+' نقطة خبرة · 🔥 أطول سلسلة '+S.bestStreak+'</p>'
     +'<p style="color:var(--muted);font-weight:700;margin-top:10px">معلّم اللغة العربية: أ. محمد عطية</p>';
   $("certWa").href="https://wa.me/?text="+encodeURIComponent(reportText());
+  $("certMail").href=mailHref();
   show("screen-cert");confetti();
 }
 $("certBtn").addEventListener("click",openCert);
 </script>
 </body>
 </html>
-
-<!-- Blygh v1 - GitHub Pages -->
